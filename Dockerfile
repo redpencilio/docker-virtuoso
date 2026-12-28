@@ -2,8 +2,8 @@ FROM ubuntu:24.04 AS builder
 
 ARG TARGETPLATFORM
 
-# Set Virtuoso commit SHA to Virtuoso 7.2.17 release (2026-05-01)
-ARG VIRTUOSO_COMMIT=ad6589ff38488183a35dfe8ba398233c3380b5ba
+# Set Virtuoso commit SHA to Virtuoso 7.2.17 release (2026-05-07)
+ARG VIRTUOSO_COMMIT=c4fd28e38e0abe9b6c9841409da29c27878d8ac5
 
 RUN apt-get update && \
     apt-get install -y build-essential autotools-dev autoconf automake net-tools libtool \
@@ -36,7 +36,10 @@ RUN if [ "$TARGETPLATFORM" != "linux/arm64" ]; then \
 
 RUN wget https://github.com/openlink/virtuoso-opensource/archive/${VIRTUOSO_COMMIT}.tar.gz && \
     tar xzf ${VIRTUOSO_COMMIT}.tar.gz
+COPY sqlgen.patch /sqlgen.patch
 WORKDIR virtuoso-opensource-${VIRTUOSO_COMMIT}
+# Revert upstream commit bf6b2152: wrong results with GROUP BY, ORDER BY and EXISTS
+RUN patch -p1 -F0 < /sqlgen.patch
 
 # Build virtuoso from source
 RUN ./autogen.sh && \
