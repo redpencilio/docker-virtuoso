@@ -1,0 +1,11 @@
+--- a/libsrc/Wi/sqlgen.c
++++ b/libsrc/Wi/sqlgen.c
+@@ -5514,7 +5514,7 @@
+ 		    if (dfe->dfe_tree)
+ 		      {
+ 			df_elt_t *defd_dfe = sqlo_df_elt (so, dfe->dfe_tree);
+-			if (defd_dfe && (DFE_CALL != defd_dfe->dfe_type || !defd_dfe->dfe_tables || dfe_defines(dt_dfe, defd_dfe)))
++			if (defd_dfe)
+ 			  defd_dfe->dfe_ssl = NULL;
+ 		      }
+ 		    dfe->dfe_ssl = NULL;

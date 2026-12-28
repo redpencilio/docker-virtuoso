@@ -36,7 +36,10 @@ RUN if [ "$TARGETPLATFORM" != "linux/arm64" ]; then \
 
 RUN wget https://github.com/openlink/virtuoso-opensource/archive/${VIRTUOSO_COMMIT}.tar.gz && \
     tar xzf ${VIRTUOSO_COMMIT}.tar.gz
+COPY sqlgen.patch /sqlgen.patch
 WORKDIR virtuoso-opensource-${VIRTUOSO_COMMIT}
+# Revert upstream commit bf6b2152: wrong results with GROUP BY, ORDER BY and EXISTS
+RUN patch -p1 -F0 < /sqlgen.patch
 
 # Build virtuoso from source
 RUN ./autogen.sh && \
