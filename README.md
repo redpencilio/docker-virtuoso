@@ -2,7 +2,7 @@
 
 Docker image hosting the [OpenLink Virtuoso](http://virtuoso.openlinksw.com/) triplestore, built from source. It exposes a SPARQL/HTTP endpoint on port 8890 and an ODBC/SQL (ISQL) endpoint on port 1111.
 
-The image is built from commit [ad6589ff38488183a35dfe8ba398233c3380b5ba](https://github.com/openlink/virtuoso-opensource/commit/ad6589ff38488183a35dfe8ba398233c3380b5ba) of https://github.com/openlink/virtuoso-opensource, which corresponds to Virtuoso 7.2.17.
+The image is built from commit [c4fd28e38e0abe9b6c9841409da29c27878d8ac5](https://github.com/openlink/virtuoso-opensource/commit/c4fd28e38e0abe9b6c9841409da29c27878d8ac5) of https://github.com/openlink/virtuoso-opensource, which corresponds to Virtuoso 7.2.17.
 
 ## How-to guides
 
@@ -153,7 +153,7 @@ The image is built from a specific commit of [virtuoso-opensource](https://githu
 docker build --build-arg VIRTUOSO_COMMIT=<commit-sha> -t redpencil/virtuoso .
 ```
 
-Without the build argument, the default commit `ad6589ff38488183a35dfe8ba398233c3380b5ba` (Virtuoso 7.2.17) is used. On `linux/arm64` the GeoSPARQL plugins (PROJ/GEOS) are not built; the build logs `not building geo plugins on arm`.
+Without the build argument, the default commit `c4fd28e38e0abe9b6c9841409da29c27878d8ac5` (Virtuoso 7.2.17) is used. On `linux/arm64` the GeoSPARQL plugins (PROJ/GEOS) are not built; the build logs `not building geo plugins on arm`.
 
 ### How to upgrade Virtuoso
 
